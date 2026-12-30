@@ -1,0 +1,55 @@
+# Agent preset qq-chat：dsh-qq 机器人会话专用模式。
+# 不装 tool-registry-ptc：插件工具走原生 tools.register 直连，模型看到的工具结果
+# 就是 render/projectContent 那一份（带图），避开 run_code 派发 + ptc-mode 二次注入。
+# 精简工具集：QQ 聊天不需要 shell/子代理/计划模式；保留 fs、搜索、联网和压缩组。
+- insert:
+    - id: preset-qq-chat
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: qq-chat
+        name: QQ Chat
+        description: QQ 聊天机器人模式：原生工具直连，图片与工具结果单份注入。
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你在 QQ 聊天机器人会话中。
+                保持自然、直接，按用户的要求完成任务；需要时使用可用工具。
+              complete: true
+              includeRuntimeContext: false
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: compaction
+            name: 'cordis:group'
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
