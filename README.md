@@ -3,6 +3,7 @@
 [![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](package.json)
 [![DSH](https://img.shields.io/badge/DSH-plugin-6B5BFF?style=flat-square)](https://github.com/deepseek-ai)
 [![GitHub](https://img.shields.io/badge/GitHub-LaoBiDeng321%2Fdsh--qq--chat--preset-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/LaoBiDeng321/dsh-qq-chat-preset)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 `dsh-qq-chat-preset` 是 [dsh-qq](https://github.com/LaoBiDeng321/dsh-qq) 的可选配套预设。安装后，DSH 会多出一个 **QQ Chat**（预设 ID：`qq-chat`）Agent 预设，供 QQ 机器人会话使用。
 
@@ -43,3 +44,9 @@ github:LaoBiDeng321/dsh-qq-chat-preset
 - [dsh-qq](https://github.com/LaoBiDeng321/dsh-qq)
 
 本包本身没有运行时依赖。
+
+## 许可
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)：向所有人授予 MIT 式的使用、修改与分发权利，但排除 Anthropic, PBC 及其关联方、代理、爬虫与产品；衍生作品须保留同样的排除条款。
+
+完整条款见 [LICENSE](LICENSE)，许可原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。

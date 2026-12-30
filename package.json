@@ -6,7 +6,8 @@
   "type": "module",
   "files": [
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {
@@ -28,5 +29,6 @@
     "dsh-plugin",
     "qq",
     "onebot"
-  ]
+  ],
+  "license": "SEE LICENSE IN LICENSE"
 }
